@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#3b1f2e">
+<title>Ek Chhota Sa Aasmaan</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:Georgia,"Times New Roman",serif;
+    background:#3b1f2e;color:#f6ead8;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px 18px;overflow-x:hidden;position:relative;
+  }
+  .stars,.stars::before,.stars::after{position:fixed;inset:0;pointer-events:none;content:""}
+  .stars{background:
+    radial-gradient(1.5px 1.5px at 12% 22%,#f6ead8 50%,transparent 51%),
+    radial-gradient(1px 1px at 78% 14%,#e8a2b4 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 62%,#f6ead8 50%,transparent 51%),
+    radial-gradient(1px 1px at 30% 78%,#9fd8cf 50%,transparent 51%),
+    radial-gradient(1px 1px at 55% 40%,#f6ead8 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 5% 55%,#e8a2b4 50%,transparent 51%),
+    radial-gradient(1px 1px at 66% 86%,#f6ead8 50%,transparent 51%),
+    radial-gradient(1px 1px at 42% 8%,#9fd8cf 50%,transparent 51%)}
+  .stars::before{animation:twinkle 3.4s ease-in-out infinite alternate;background:
+    radial-gradient(1px 1px at 22% 40%,#fff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 70% 34%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 92% 26%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 16% 88%,#fff 50%,transparent 51%)}
+  @keyframes twinkle{from{opacity:.25}to{opacity:.95}}
+  .orbit{position:relative;width:190px;height:190px;margin:0 auto 8px}
+  .ring{position:absolute;inset:0;border:1px solid rgba(246,234,216,.28);border-radius:50%}
+  .ring.r2{inset:26px;border-color:rgba(232,162,180,.4)}
+  .ring.r3{inset:52px;border-color:rgba(159,216,207,.35)}
+  .moon{position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);
+    border-radius:50%;background:#f3e5cf;
+    box-shadow:0 0 44px 10px rgba(243,229,207,.35),inset -14px -8px 0 rgba(59,31,46,.14);
+    animation:breathe 3.33s ease-in-out infinite}
+  @keyframes breathe{0%,100%{box-shadow:0 0 34px 6px rgba(243,229,207,.28),inset -14px -8px 0 rgba(59,31,46,.14)}
+    50%{box-shadow:0 0 54px 14px rgba(243,229,207,.45),inset -14px -8px 0 rgba(59,31,46,.14)}}
+  .sat{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;
+    background:#e8a2b4;animation:orbit 10s linear infinite}
+  .sat.s2{background:#9fd8cf;animation-duration:16.6s;animation-direction:reverse}
+  @keyframes orbit{from{transform:rotate(0) translateX(95px)}to{transform:rotate(360deg) translateX(95px)}}
+  .sat.s2{animation-name:orbit2}
+  @keyframes orbit2{from{transform:rotate(140deg) translateX(69px)}to{transform:rotate(500deg) translateX(69px)}}
+  main{position:relative;width:100%;max-width:400px;text-align:center}
+  .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:#e8a2b4;margin-bottom:12px}
+  h1{font-size:42px;line-height:1.12;font-weight:500}
+  h1 em{color:#e8a2b4}
+  .sub{margin:14px auto 26px;color:rgba(246,234,216,.82);font-size:16px;line-height:1.55;max-width:330px}
+  #card{background:rgba(246,234,216,.06);border:1px solid rgba(246,234,216,.22);
+    border-radius:20px;padding:24px 22px 20px;backdrop-filter:blur(6px)}
+  #card.shake{animation:shake .45s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}55%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
+  label{display:block;text-align:left;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:rgba(246,234,216,.7);margin:0 2px 7px}
+  input{width:100%;padding:13px 15px;margin-bottom:16px;border-radius:12px;
+    border:1px solid rgba(246,234,216,.35);background:rgba(59,31,46,.65);
+    color:#f6ead8;font-size:17px;font-family:inherit;outline:none}
+  input:focus{border-color:#e8a2b4;box-shadow:0 0 0 3px rgba(232,162,180,.25)}
+  #btn{width:100%;padding:14px;border:none;border-radius:999px;cursor:pointer;
+    background:#e8a2b4;color:#3b1f2e;font-family:inherit;font-size:17px;font-weight:700;
+    transition:transform .2s ease,opacity .2s ease}
+  #btn:hover{transform:translateY(-1px)}
+  #btn:disabled{opacity:.55;cursor:wait}
+  #msg{min-height:22px;margin-top:13px;color:#f0b8c6;font-size:15px}
+  .bar{height:5px;border-radius:99px;background:rgba(246,234,216,.16);margin-top:6px;overflow:hidden}
+  #barFill{height:100%;width:0;border-radius:99px;background:#9fd8cf;transition:width .5s ease}
+  #progressLine{min-height:20px;margin-top:9px;color:#9fd8cf;font-size:14px;font-style:italic}
+  .foot{margin-top:22px;color:rgba(246,234,216,.55);font-size:13px;font-style:italic}
+  @media (prefers-reduced-motion:reduce){
+    .moon,.sat,.stars::before{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main>
+  <div class="orbit" aria-hidden="true">
+    <span class="ring"></span><span class="ring r2"></span><span class="ring r3"></span>
+    <span class="moon"></span><span class="sat"></span><span class="sat s2"></span>
+  </div>
+  <p class="kicker">sirf tumhare liye · koi jaldi nahi</p>
+  <h1>Ek chhota<br>sa <em>aasmaan</em></h1>
+  <p class="sub">Ye darwaza sirf ek chabi se khulta hai.<br>Apna naam aur woh chabi yahan rakho.</p>
+  <div id="card">
+    <form id="form" autocomplete="off">
+      <label for="user">Naam</label>
+      <input id="user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="tumhara naam">
+      <label for="pass">Chabi</label>
+      <input id="pass" type="password" autocomplete="current-password" placeholder="••••••••">
+      <button id="btn" type="submit">Aasmaan kholo ✦</button>
+    </form>
+    <p id="msg" role="alert"></p>
+    <div class="bar" aria-hidden="true"><div id="barFill"></div></div>
+    <p id="progressLine"></p>
+  </div>
+  <p class="foot">chaand intezaar kar raha hai…</p>
+</main>
+<script src="unlock.js"></script>
+</body>
+</html>
